@@ -1,0 +1,156 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CTASection from '../components/CTASection.astro';
+
+const placementTypes = [
+    {
+        icon: '<svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>',
+        title: 'Executive Search',
+        description: 'C-suite and senior leadership placements across life sciences, automotive, manufacturing, and retail. We identify leaders who drive organizational transformation.'
+    },
+    {
+        icon: '<svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>',
+        title: 'Contract Staffing',
+        description: 'Flexible workforce solutions for project-based needs. Scale your team up or down with qualified professionals who integrate seamlessly into your operations.'
+    },
+    {
+        icon: '<svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>',
+        title: 'Permanent Placement',
+        description: 'Full-time talent acquisition for critical roles across all functional areas. We match candidates who align with your culture, goals, and technical requirements.'
+    },
+    {
+        icon: '<svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>',
+        title: 'Team Augmentation',
+        description: 'Embed specialized teams within your organization for large-scale initiatives. Our professionals work as an extension of your team, aligned with your objectives.'
+    },
+    {
+        icon: '<svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" /></svg>',
+        title: 'Compliance & Regulatory Staffing',
+        description: 'Regulatory affairs, quality assurance, and compliance specialists across industries. Fill critical roles with professionals who understand the regulatory landscape.'
+    },
+    {
+        icon: '<svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>',
+        title: 'Technical & Engineering Staffing',
+        description: 'Engineers, scientists, data analysts, and technical specialists. Source top talent that advances your R&D, operations, and technology objectives.'
+    }
+];
+
+const functionalAreas = [
+    'Regulatory Affairs',
+    'Clinical Operations',
+    'Quality Assurance/QC',
+    'Engineering & R&D',
+    'Supply Chain & Logistics',
+    'Manufacturing Operations',
+    'Data Science & Analytics',
+    'Digital & E-Commerce',
+    'Commercial & Sales',
+    'IT & Software Development',
+    'Finance & Accounting',
+    'Project & Program Management'
+];
+
+const industryFocus = [
+    { name: 'Life Sciences', examples: 'Pharma, biotech, medical devices, CROs' },
+    { name: 'Automotive', examples: 'OEMs, Tier 1-3 suppliers, EV startups' },
+    { name: 'Manufacturing', examples: 'Discrete, process, industrial equipment' },
+    { name: 'Retail', examples: 'E-commerce, brick-and-mortar, consumer brands' }
+];
+---
+
+<Layout title="Placement Services">
+    <Hero
+        title="Industry Placement Services"
+        subtitle="Connecting top-tier talent with leading organizations across life sciences, automotive, manufacturing, and retail. We find the right people for the right roles."
+    />
+
+    <!-- Placement Types -->
+    <section class="section bg-surface relative overflow-hidden">
+        <div class="absolute inset-0 bg-pattern-dots"></div>
+        <div class="relative container-wide">
+            <div class="text-center mb-16">
+                <h2 class="text-text mb-4">Placement Solutions</h2>
+                <p class="text-text-light max-w-2xl mx-auto">Whether you need a single specialist or an entire team, we have the network and expertise to deliver exceptional talent across industries.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {placementTypes.map((type) => (
+                    <ServiceCard
+                        icon={type.icon}
+                        title={type.title}
+                        description={type.description}
+                    />
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- Industry Focus -->
+    <section class="section bg-white">
+        <div class="container-wide">
+            <div class="text-center mb-16">
+                <h2 class="text-text mb-4">Industries We Staff</h2>
+                <p class="text-text-light max-w-2xl mx-auto">Our recruiters bring deep knowledge of industry-specific skills, certifications, and experience required for success in each sector.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {industryFocus.map((industry) => (
+                    <div class="bg-surface rounded-xl p-6 border border-gray-100">
+                        <h3 class="text-lg font-semibold text-text mb-2">{industry.name}</h3>
+                        <p class="text-text-light text-sm">{industry.examples}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- Functional Areas -->
+    <section class="section bg-surface relative overflow-hidden">
+        <div class="absolute inset-0 bg-pattern-topography"></div>
+        <div class="relative container-wide">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-text mb-6">Functional Area Expertise</h2>
+                    <p class="text-text-light mb-6 leading-relaxed">
+                        Our recruiters specialize across multiple industries, bringing deep knowledge of the skills, certifications, and experience required for success in each functional area.
+                    </p>
+                    <p class="text-text-light leading-relaxed">
+                        We maintain an extensive network of pre-vetted professionals across all disciplines, enabling us to present qualified candidates quickly and efficiently.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    {functionalAreas.map((area) => (
+                        <div class="flex items-center gap-2 bg-white rounded-lg p-3 border border-gray-100">
+                            <svg class="w-4 h-4 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                            <span class="text-sm text-text">{area}</span>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section class="section bg-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-pattern-circuit"></div>
+        <div class="relative container-wide">
+            <div class="text-center mb-16">
+                <h2 class="text-text mb-4">Our Placement Process</h2>
+                <p class="text-text-light max-w-2xl mx-auto">A structured approach that delivers quality candidates efficiently.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+                {['Needs Analysis', 'Candidate Sourcing', 'Screening & Assessment', 'Client Presentation', 'Onboarding Support'].map((step, index) => (
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-accent text-white rounded-full flex items-center justify-center mx-auto mb-3 font-bold">{index + 1}</div>
+                        <p class="font-medium text-text text-sm">{step}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <CTASection
+        title="Looking for Industry Talent?"
+        subtitle="Tell us about your staffing needs and we'll connect you with qualified candidates who can make an impact from day one."
+    />
+</Layout>

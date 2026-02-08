@@ -1,0 +1,32 @@
+---
+interface Props {
+    phase: string;
+    title: string;
+    description: string;
+    items: string[];
+    id?: string;
+}
+
+const { phase, title, description, items, id } = Astro.props;
+---
+
+<div id={id} class="flex gap-6 sm:gap-8">
+    <div class="flex flex-col items-center">
+        <div class="w-12 h-12 rounded-full bg-accent text-white flex items-center justify-center font-bold text-sm shrink-0">
+            {phase}
+        </div>
+        <div class="w-0.5 bg-accent/20 grow mt-2"></div>
+    </div>
+    <div class="pb-12">
+        <h3 class="text-xl font-semibold text-text mb-2">{title}</h3>
+        <p class="text-text-light mb-4">{description}</p>
+        <ul class="space-y-2">
+            {items.map((item) => (
+                <li class="flex items-start gap-2 text-sm text-text-light">
+                    <svg class="w-5 h-5 text-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                    {item}
+                </li>
+            ))}
+        </ul>
+    </div>
+</div>

@@ -1,0 +1,65 @@
+---
+interface Props {
+    title: string;
+    subtitle: string;
+    primaryCta?: { text: string; href: string };
+    secondaryCta?: { text: string; href: string };
+    variant?: 'home' | 'page';
+}
+
+const { title, subtitle, primaryCta, secondaryCta, variant = 'page' } = Astro.props;
+const isHome = variant === 'home';
+---
+
+<section class:list={[
+    'relative overflow-hidden',
+    isHome ? 'py-24 sm:py-32' : 'py-16 sm:py-24'
+]}>
+    <div class="absolute inset-0 bg-gradient-to-br from-primary via-primary-dark to-primary-light"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(44,181,160,0.2),transparent_60%)]"></div>
+    <!-- Geometric network pattern overlay -->
+    <div class="absolute inset-0 bg-pattern-grid bg-pattern-diagonal opacity-100"></div>
+    <svg class="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <!-- Abstract connecting lines suggesting a professional network -->
+        <line x1="10%" y1="20%" x2="30%" y2="60%" stroke="rgba(44,181,160,0.12)" stroke-width="1" />
+        <line x1="30%" y1="60%" x2="55%" y2="30%" stroke="rgba(44,181,160,0.1)" stroke-width="1" />
+        <line x1="55%" y1="30%" x2="80%" y2="70%" stroke="rgba(44,181,160,0.08)" stroke-width="1" />
+        <line x1="80%" y1="70%" x2="95%" y2="25%" stroke="rgba(44,181,160,0.06)" stroke-width="1" />
+        <line x1="20%" y1="80%" x2="45%" y2="45%" stroke="rgba(255,255,255,0.04)" stroke-width="1" />
+        <line x1="65%" y1="15%" x2="90%" y2="55%" stroke="rgba(255,255,255,0.04)" stroke-width="1" />
+        <!-- Node dots at intersections -->
+        <circle cx="10%" cy="20%" r="2" fill="rgba(44,181,160,0.15)" />
+        <circle cx="30%" cy="60%" r="3" fill="rgba(44,181,160,0.12)" />
+        <circle cx="55%" cy="30%" r="2" fill="rgba(44,181,160,0.1)" />
+        <circle cx="80%" cy="70%" r="2.5" fill="rgba(44,181,160,0.1)" />
+        <circle cx="95%" cy="25%" r="2" fill="rgba(44,181,160,0.08)" />
+        <circle cx="20%" cy="80%" r="1.5" fill="rgba(255,255,255,0.06)" />
+        <circle cx="65%" cy="15%" r="1.5" fill="rgba(255,255,255,0.06)" />
+    </svg>
+    <!-- Subtle bottom edge gradient for smooth transition -->
+    <div class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-white/5 to-transparent"></div>
+    <div class="relative container-wide text-center">
+        <h1 class:list={[
+            'text-white mb-6',
+            isHome ? 'text-4xl sm:text-6xl leading-tight' : 'text-3xl sm:text-5xl'
+        ]}>
+            {title}
+        </h1>
+        <p class:list={[
+            'text-white/80 max-w-3xl mx-auto',
+            isHome ? 'text-lg sm:text-xl leading-relaxed' : 'text-lg'
+        ]}>
+            {subtitle}
+        </p>
+        {(primaryCta || secondaryCta) && (
+            <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                {primaryCta && (
+                    <a href={primaryCta.href} class="btn btn-primary btn-lg">{primaryCta.text}</a>
+                )}
+                {secondaryCta && (
+                    <a href={secondaryCta.href} class="btn btn-outline btn-lg">{secondaryCta.text}</a>
+                )}
+            </div>
+        )}
+    </div>
+</section>

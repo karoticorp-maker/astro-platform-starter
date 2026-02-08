@@ -1,9 +1,80 @@
 ---
+const currentYear = new Date().getFullYear();
 
+const footerLinks = {
+    services: [
+        { text: 'Industry Consulting', href: '/services' },
+        { text: 'Placement Services', href: '/placement' },
+        { text: 'Technology Services', href: '/technology' }
+    ],
+    company: [
+        { text: 'About Us', href: '/about' },
+        { text: 'Contact', href: '/contact' }
+    ],
+    industries: [
+        { text: 'Life Sciences', href: '/services#life-sciences' },
+        { text: 'Automotive', href: '/services#automotive' },
+        { text: 'Manufacturing', href: '/services#manufacturing' },
+        { text: 'Retail', href: '/services#retail' }
+    ]
+};
 ---
 
-<footer class="pt-16 pb-12 sm:pt-24 sm:pb-16">
-    <p class="text-sm">
-        <a href="https://docs.netlify.com/frameworks/astro/" class="decoration-dashed text-primary underline-offset-8"> Astro on Netlify </a>
-    </p>
+<footer class="bg-primary text-white">
+    <div class="container-wide py-16">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="md:col-span-1">
+                <a href="/" class="logo-link flex items-center gap-3 no-underline mb-4">
+                    <img src="/karoti-logo.png" alt="Karoti" class="h-10 w-auto brightness-0 invert" />
+                    <span class="text-xl font-bold text-white">Karoti</span>
+                </a>
+                <p class="text-white/70 text-sm leading-relaxed">
+                    Strategic consulting, placement, and technology services across life sciences, automotive, manufacturing, and retail industries.
+                </p>
+            </div>
+
+            <div>
+                <h4 class="font-semibold text-white mb-4">Services</h4>
+                <ul class="space-y-2">
+                    {footerLinks.services.map((link) => (
+                        <li>
+                            <a href={link.href} class="nav-link text-sm text-white/70 hover:text-white no-underline transition-colors">
+                                {link.text}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-semibold text-white mb-4">Industries</h4>
+                <ul class="space-y-2">
+                    {footerLinks.industries.map((link) => (
+                        <li>
+                            <a href={link.href} class="nav-link text-sm text-white/70 hover:text-white no-underline transition-colors">
+                                {link.text}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-semibold text-white mb-4">Company</h4>
+                <ul class="space-y-2">
+                    {footerLinks.company.map((link) => (
+                        <li>
+                            <a href={link.href} class="nav-link text-sm text-white/70 hover:text-white no-underline transition-colors">
+                                {link.text}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        </div>
+
+        <div class="mt-12 pt-8 border-t border-white/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-white/60">&copy; {currentYear} Karoti. All rights reserved.</p>
+        </div>
+    </div>
 </footer>
