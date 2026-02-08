@@ -2,15 +2,18 @@
 
 @theme {
     --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    --color-primary: #f67280;
-    --color-primary-content: #101828;
-    --color-complementary: #355c7d;
-    --background-image-noise: linear-gradient(
-            to bottom,
-            color-mix(in oklab, var(--color-gray-950) 0%, transparent),
-            color-mix(in oklab, var(--color-gray-950) 100%, transparent)
-        ),
-        url('/images/noise.png');
+    --color-primary: #0e4a6f;
+    --color-primary-light: #1a6da0;
+    --color-primary-dark: #083250;
+    --color-accent: #2cb5a0;
+    --color-accent-light: #3dd4bc;
+    --color-accent-dark: #1f9485;
+    --color-surface: #f7f9fb;
+    --color-surface-dark: #e8edf2;
+    --color-text: #1a2332;
+    --color-text-light: #4a5568;
+    --color-text-muted: #718096;
+    --color-white: #ffffff;
 }
 
 @layer base {
@@ -22,57 +25,110 @@
         @apply text-2xl font-bold sm:text-3xl;
     }
 
-    a:not(.btn) {
+    h3 {
+        @apply text-xl font-semibold sm:text-2xl;
+    }
+
+    a:not(.btn):not(.nav-link):not(.logo-link) {
         @apply underline transition hover:opacity-80;
-    }
-
-    pre {
-        @apply p-6 overflow-x-auto rounded-lg;
-    }
-
-    :not(pre) > code {
-        @apply px-1 py-0.5 font-mono rounded bg-gray-900 text-primary;
-        font-size: 0.9em;
     }
 }
 
 @layer components {
-    .markdown {
-        > * {
-            @apply my-6;
-        }
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 cursor-pointer text-center font-semibold no-underline transition-all duration-200 rounded-md;
+        padding: var(--btn-py, 0.75rem) var(--btn-px, 1.5rem);
+        font-size: var(--btn-font-size, 0.875rem);
+    }
 
-        :where(h1, h2) {
-            @apply mt-12 mb-6;
-        }
-
-        > :first-child {
-            @apply mt-0;
-        }
-
-        > :last-child {
-            @apply mb-0;
+    .btn-primary {
+        @apply bg-accent text-white;
+        &:hover {
+            @apply bg-accent-dark;
         }
     }
 
-    .btn {
-        @apply inline-flex items-center justify-center gap-2 bg-primary text-primary-content cursor-pointer text-center font-semibold no-underline transition-colors;
-        padding: var(--btn-py, 0.875rem) var(--btn-px, 1.25rem);
-        font-size: var(--btn-font-size, 0.875rem);
-        border-radius: var(--btn-border-radius, 0.25rem);
-
+    .btn-outline {
+        @apply border-2 border-white text-white bg-transparent;
         &:hover {
-            @apply bg-primary/85;
+            @apply bg-white text-primary;
         }
+    }
 
-        &:disabled {
-            @apply text-gray-400 bg-gray-700;
+    .btn-outline-dark {
+        @apply border-2 border-primary text-primary bg-transparent;
+        &:hover {
+            @apply bg-primary text-white;
         }
     }
 
     .btn-lg {
         --btn-font-size: 1.125rem;
-        --btn-px: 1.5rem;
-        --btn-py: 1.125rem;
+        --btn-px: 2rem;
+        --btn-py: 1rem;
+    }
+
+    .section {
+        @apply py-16 sm:py-24;
+    }
+
+    .section-light {
+        @apply bg-surface;
+    }
+
+    .container-wide {
+        @apply w-full max-w-6xl mx-auto px-6 sm:px-12;
+    }
+
+    /* Background pattern utilities for professional consulting theme */
+    .bg-pattern-grid {
+        background-image:
+            linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+        background-size: 40px 40px;
+    }
+
+    .bg-pattern-dots {
+        background-image: radial-gradient(circle, rgba(44,181,160,0.08) 1px, transparent 1px);
+        background-size: 24px 24px;
+    }
+
+    .bg-pattern-dots-dark {
+        background-image: radial-gradient(circle, rgba(14,74,111,0.06) 1px, transparent 1px);
+        background-size: 24px 24px;
+    }
+
+    .bg-pattern-diagonal {
+        background-image: repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 20px,
+            rgba(255,255,255,0.02) 20px,
+            rgba(255,255,255,0.02) 21px
+        );
+    }
+
+    .bg-pattern-circuit {
+        background-image:
+            linear-gradient(rgba(44,181,160,0.04) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(44,181,160,0.04) 1px, transparent 1px),
+            radial-gradient(circle, rgba(44,181,160,0.06) 2px, transparent 2px);
+        background-size: 60px 60px, 60px 60px, 60px 60px;
+        background-position: 0 0, 0 0, 30px 30px;
+    }
+
+    .bg-pattern-topography {
+        background-image:
+            radial-gradient(ellipse at 20% 50%, rgba(44,181,160,0.06) 0%, transparent 50%),
+            radial-gradient(ellipse at 80% 20%, rgba(14,74,111,0.04) 0%, transparent 50%),
+            radial-gradient(ellipse at 60% 80%, rgba(44,181,160,0.04) 0%, transparent 50%);
+    }
+
+    .bg-pattern-hexagons {
+        background-image:
+            radial-gradient(circle at 0% 50%, rgba(44,181,160,0.05) 0%, transparent 25%),
+            radial-gradient(circle at 100% 50%, rgba(14,74,111,0.05) 0%, transparent 25%),
+            radial-gradient(circle at 50% 0%, rgba(44,181,160,0.04) 0%, transparent 25%),
+            radial-gradient(circle at 50% 100%, rgba(14,74,111,0.04) 0%, transparent 25%);
     }
 }

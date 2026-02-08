@@ -1,0 +1,135 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CTASection from '../components/CTASection.astro';
+
+const techServices = [
+    {
+        icon: '<svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" /></svg>',
+        title: 'Data Platforms & Analytics',
+        description: 'Design and implement enterprise data platforms that unify operational, commercial, and compliance data for actionable insights and faster decision-making.'
+    },
+    {
+        icon: '<svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>',
+        title: 'AI & Machine Learning',
+        description: 'Leverage AI for predictive analytics, process optimization, and intelligent automation. We implement responsible AI solutions purpose-built for regulated industries.'
+    },
+    {
+        icon: '<svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>',
+        title: 'Regulatory & Compliance Technology',
+        description: 'Streamline submissions, automate compliance tracking, and implement document management systems tailored for regulatory workflows across industries.'
+    },
+    {
+        icon: '<svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>',
+        title: 'Cloud & Infrastructure',
+        description: 'Secure, scalable cloud architectures designed for enterprise workloads. We help you migrate, modernize, and manage environments that meet industry standards.'
+    },
+    {
+        icon: '<svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>',
+        title: 'System Integration',
+        description: 'Connect disparate systems across operations, supply chain, and commercial functions. We build seamless integrations that eliminate silos and improve efficiency.'
+    },
+    {
+        icon: '<svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>',
+        title: 'IoT & Industrial Automation',
+        description: 'Connected device ecosystems, sensor networks, and industrial automation platforms that drive operational visibility and real-time decision-making.'
+    }
+];
+
+const platforms = [
+    'Enterprise Resource Planning (ERP)',
+    'Manufacturing Execution Systems (MES)',
+    'Quality Management Systems (QMS)',
+    'Supply Chain Management (SCM)',
+    'Customer Relationship Management (CRM)',
+    'E-Commerce & Digital Commerce Platforms',
+    'Clinical Trial Management Systems (CTMS)',
+    'Product Lifecycle Management (PLM)',
+    'Warehouse Management Systems (WMS)',
+    'Business Intelligence & Reporting'
+];
+---
+
+<Layout title="Technology Services">
+    <Hero
+        title="Technology Services"
+        subtitle="Purpose-built technology solutions that modernize operations, ensure compliance, and accelerate innovation across life sciences, automotive, manufacturing, and retail."
+    />
+
+    <!-- Technology Services -->
+    <section class="section bg-surface relative overflow-hidden">
+        <div class="absolute inset-0 bg-pattern-circuit"></div>
+        <div class="relative container-wide">
+            <div class="text-center mb-16">
+                <h2 class="text-text mb-4">Technology Capabilities</h2>
+                <p class="text-text-light max-w-2xl mx-auto">We implement and optimize the technology platforms that power modern enterprises across industries.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {techServices.map((service) => (
+                    <ServiceCard
+                        icon={service.icon}
+                        title={service.title}
+                        description={service.description}
+                    />
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Expertise -->
+    <section class="section bg-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-pattern-hexagons"></div>
+        <div class="relative container-wide">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-text mb-6">Platform Expertise</h2>
+                    <p class="text-text-light mb-6 leading-relaxed">
+                        Our technology consultants bring deep experience implementing and optimizing the specialized platforms that organizations across industries rely on every day.
+                    </p>
+                    <p class="text-text-light leading-relaxed">
+                        Whether you're evaluating new platforms, migrating from legacy systems, or optimizing existing implementations, we provide the technical expertise and industry knowledge to ensure success.
+                    </p>
+                </div>
+                <div class="space-y-3">
+                    {platforms.map((platform) => (
+                        <div class="flex items-center gap-3 bg-surface rounded-lg p-4 border border-gray-100">
+                            <svg class="w-5 h-5 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                            <span class="text-sm text-text font-medium">{platform}</span>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Digital Transformation -->
+    <section class="section bg-surface relative overflow-hidden">
+        <div class="absolute inset-0 bg-pattern-dots"></div>
+        <div class="relative container-wide">
+            <div class="text-center mb-12">
+                <h2 class="text-text mb-4">Digital Transformation</h2>
+                <p class="text-text-light max-w-2xl mx-auto">We guide organizations through every stage of their digital evolution, regardless of industry.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl p-8 border border-gray-100">
+                    <h3 class="text-lg font-semibold text-text mb-3">Assess</h3>
+                    <p class="text-text-light text-sm leading-relaxed">Technology landscape review, gap analysis, and roadmap development aligned with your strategic objectives and industry requirements.</p>
+                </div>
+                <div class="bg-white rounded-xl p-8 border border-gray-100">
+                    <h3 class="text-lg font-semibold text-text mb-3">Implement</h3>
+                    <p class="text-text-light text-sm leading-relaxed">End-to-end system implementation with validated approaches, including requirements, design, testing, and deployment across regulated and non-regulated environments.</p>
+                </div>
+                <div class="bg-white rounded-xl p-8 border border-gray-100">
+                    <h3 class="text-lg font-semibold text-text mb-3">Optimize</h3>
+                    <p class="text-text-light text-sm leading-relaxed">Continuous improvement of existing systems through process optimization, automation, and advanced analytics to maximize ROI.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <CTASection
+        title="Ready to Modernize Your Technology Stack?"
+        subtitle="Let's discuss how our technology services can transform your operations."
+    />
+</Layout>

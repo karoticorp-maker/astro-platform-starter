@@ -1,0 +1,30 @@
+---
+interface Props {
+    title: string;
+    subtitle: string;
+    ctaText?: string;
+    ctaHref?: string;
+}
+
+const { title, subtitle, ctaText = 'Get in Touch', ctaHref = '/contact' } = Astro.props;
+---
+
+<section class="relative overflow-hidden bg-gradient-to-r from-primary to-primary-dark py-16 sm:py-20">
+    <!-- Decorative wave pattern at top -->
+    <svg class="absolute top-0 left-0 w-full" height="40" viewBox="0 0 1440 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,20 C240,40 480,0 720,20 C960,40 1200,0 1440,20 L1440,0 L0,0 Z" fill="rgba(255,255,255,0.03)" />
+    </svg>
+    <!-- Grid pattern overlay -->
+    <div class="absolute inset-0 bg-pattern-grid bg-pattern-diagonal opacity-100"></div>
+    <!-- Accent glow -->
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(44,181,160,0.1),transparent_70%)]"></div>
+    <!-- Decorative wave pattern at bottom -->
+    <svg class="absolute bottom-0 left-0 w-full" height="40" viewBox="0 0 1440 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,20 C360,0 720,40 1080,20 C1260,10 1350,30 1440,20 L1440,40 L0,40 Z" fill="rgba(255,255,255,0.03)" />
+    </svg>
+    <div class="relative container-wide text-center">
+        <h2 class="text-white text-2xl sm:text-3xl font-bold mb-4">{title}</h2>
+        <p class="text-white/80 max-w-2xl mx-auto mb-8">{subtitle}</p>
+        <a href={ctaHref} class="btn btn-primary btn-lg">{ctaText}</a>
+    </div>
+</section>

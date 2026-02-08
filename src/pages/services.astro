@@ -1,0 +1,369 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import LifecyclePhase from '../components/LifecyclePhase.astro';
+import CTASection from '../components/CTASection.astro';
+
+const lifeSciences = [
+    {
+        id: 'discovery',
+        phase: '01',
+        title: 'Discovery & Research',
+        description: 'Laying the scientific groundwork for successful therapeutic development.',
+        items: [
+            'Target identification and validation consulting',
+            'Preclinical study design and oversight',
+            'Translational research strategy',
+            'Intellectual property landscape analysis',
+            'Lead optimization and candidate selection support',
+            'Assay development and biomarker strategy'
+        ]
+    },
+    {
+        id: 'clinical',
+        phase: '02',
+        title: 'Clinical Development',
+        description: 'Advancing candidates through clinical trials with rigor and efficiency.',
+        items: [
+            'Clinical trial protocol design and optimization',
+            'Phase I-IV study management consulting',
+            'Site selection and patient recruitment strategy',
+            'Data management and biostatistics support',
+            'Safety monitoring and pharmacovigilance planning',
+            'Clinical operations process improvement'
+        ]
+    },
+    {
+        id: 'regulatory',
+        phase: '03',
+        title: 'Regulatory & Compliance',
+        description: 'Navigating global regulatory pathways to secure market approval.',
+        items: [
+            'IND, NDA, BLA, and MAA submission preparation',
+            'FDA and EMA meeting preparation and strategy',
+            'Regulatory pathway assessment and planning',
+            'Quality management system implementation',
+            'GxP compliance consulting (GMP, GLP, GCP)',
+            'Post-market surveillance and lifecycle management'
+        ]
+    },
+    {
+        id: 'ls-manufacturing',
+        phase: '04',
+        title: 'Manufacturing & Supply Chain',
+        description: 'Building reliable production and distribution capabilities.',
+        items: [
+            'CMO/CDMO selection and management',
+            'Process development and scale-up consulting',
+            'Supply chain design and optimization',
+            'Quality assurance and control strategy',
+            'Technology transfer planning',
+            'Cold chain and specialty logistics advisory'
+        ]
+    },
+    {
+        id: 'commercial',
+        phase: '05',
+        title: 'Commercial Launch & Market Access',
+        description: 'Maximizing the impact and reach of therapeutic innovations.',
+        items: [
+            'Market access and pricing strategy',
+            'Launch planning and commercial readiness',
+            'Health economics and outcomes research (HEOR)',
+            'Payer engagement and reimbursement strategy',
+            'Medical affairs and KOL engagement planning',
+            'Post-launch lifecycle optimization'
+        ]
+    }
+];
+
+const automotiveServices = [
+    {
+        id: 'ev-electrification',
+        phase: '01',
+        title: 'Electrification & EV Strategy',
+        description: 'Guiding OEMs and suppliers through the electric vehicle transition.',
+        items: [
+            'EV platform and powertrain strategy',
+            'Battery technology assessment and supplier selection',
+            'Charging infrastructure planning',
+            'EV supply chain design and localization',
+            'Regulatory compliance for emissions and safety',
+            'Go-to-market strategy for electric vehicles'
+        ]
+    },
+    {
+        id: 'connected-autonomous',
+        phase: '02',
+        title: 'Connected & Autonomous Vehicles',
+        description: 'Building the technology foundations for next-generation mobility.',
+        items: [
+            'ADAS and autonomous driving roadmap development',
+            'Connected vehicle platform strategy',
+            'V2X communication and infrastructure planning',
+            'Cybersecurity assessment and architecture',
+            'Software-defined vehicle transformation',
+            'Partnerships and ecosystem strategy'
+        ]
+    },
+    {
+        id: 'auto-supply-chain',
+        phase: '03',
+        title: 'Supply Chain & Operations',
+        description: 'Optimizing automotive production and supply chain resilience.',
+        items: [
+            'Supply chain risk assessment and mitigation',
+            'Lean manufacturing and operational excellence',
+            'Supplier diversification and nearshoring strategy',
+            'Just-in-time and just-in-sequence optimization',
+            'Quality management and IATF 16949 compliance',
+            'Aftermarket parts and service optimization'
+        ]
+    }
+];
+
+const manufacturingServices = [
+    {
+        id: 'industry-4',
+        phase: '01',
+        title: 'Industry 4.0 & Smart Manufacturing',
+        description: 'Enabling the digital factory through connected technologies and data-driven operations.',
+        items: [
+            'IoT and sensor integration strategy',
+            'Digital twin development and deployment',
+            'Predictive maintenance program design',
+            'Smart factory roadmap and assessment',
+            'Industrial automation and robotics consulting',
+            'Real-time production monitoring and analytics'
+        ]
+    },
+    {
+        id: 'operational-excellence',
+        phase: '02',
+        title: 'Operational Excellence',
+        description: 'Driving continuous improvement and lean transformation across operations.',
+        items: [
+            'Lean Six Sigma program implementation',
+            'Value stream mapping and process optimization',
+            'Total productive maintenance (TPM)',
+            'Production capacity planning and scheduling',
+            'Quality management system implementation',
+            'Workforce training and change management'
+        ]
+    },
+    {
+        id: 'mfg-supply-chain',
+        phase: '03',
+        title: 'Supply Chain & Procurement',
+        description: 'Building agile, resilient supply chains that reduce cost and risk.',
+        items: [
+            'End-to-end supply chain visibility and analytics',
+            'Strategic sourcing and procurement optimization',
+            'Warehouse and inventory management strategy',
+            'Demand planning and forecasting',
+            'Supplier relationship management',
+            'Sustainability and circular economy consulting'
+        ]
+    }
+];
+
+const retailServices = [
+    {
+        id: 'omnichannel',
+        phase: '01',
+        title: 'Omnichannel Strategy',
+        description: 'Creating seamless customer experiences across all channels and touchpoints.',
+        items: [
+            'Unified commerce platform strategy',
+            'Store digitization and clienteling solutions',
+            'Buy online, pick up in-store (BOPIS) design',
+            'Mobile commerce and app strategy',
+            'Customer journey mapping and optimization',
+            'Channel integration and order management'
+        ]
+    },
+    {
+        id: 'digital-commerce',
+        phase: '02',
+        title: 'Digital Commerce & Marketing',
+        description: 'Building high-performing digital experiences that drive growth.',
+        items: [
+            'E-commerce platform selection and implementation',
+            'Personalization and recommendation engines',
+            'Digital marketing and customer acquisition strategy',
+            'Conversion rate optimization',
+            'Loyalty program design and implementation',
+            'Marketplace strategy and operations'
+        ]
+    },
+    {
+        id: 'retail-analytics',
+        phase: '03',
+        title: 'Retail Analytics & Operations',
+        description: 'Leveraging data to optimize merchandising, pricing, and store performance.',
+        items: [
+            'Customer analytics and segmentation',
+            'Pricing optimization and markdown strategy',
+            'Demand forecasting and inventory optimization',
+            'Merchandising and assortment planning',
+            'Store performance analytics and benchmarking',
+            'Supply chain and fulfillment optimization'
+        ]
+    }
+];
+
+const approaches = [
+    {
+        title: 'Assessment',
+        description: 'We begin with a thorough assessment of your current state, goals, and challenges to develop a clear picture of where you are and where you need to go.'
+    },
+    {
+        title: 'Strategy',
+        description: 'Our consultants design tailored strategies that align with your business objectives, regulatory requirements, and market dynamics.'
+    },
+    {
+        title: 'Execution',
+        description: 'We work alongside your team to implement strategies, providing hands-on support and course corrections as needed.'
+    },
+    {
+        title: 'Optimization',
+        description: 'Through continuous monitoring and data-driven insights, we refine processes to maximize efficiency and outcomes.'
+    }
+];
+---
+
+<Layout title="Consulting Services">
+    <Hero
+        title="Industry Consulting Services"
+        subtitle="Strategic guidance tailored to your industry — deep domain expertise across life sciences, automotive, manufacturing, and retail."
+    />
+
+    <!-- Life Sciences -->
+    <section id="life-sciences" class="section bg-white">
+        <div class="container-wide">
+            <div class="text-center mb-16">
+                <h2 class="text-text mb-4">Life Sciences</h2>
+                <p class="text-text-light max-w-2xl mx-auto">Full lifecycle consulting from early discovery through commercial success, helping pharma, biotech, and medical device companies bring innovations to market.</p>
+            </div>
+            <div class="max-w-3xl mx-auto">
+                {lifeSciences.map((phase) => (
+                    <LifecyclePhase
+                        id={phase.id}
+                        phase={phase.phase}
+                        title={phase.title}
+                        description={phase.description}
+                        items={phase.items}
+                    />
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- Automotive -->
+    <section id="automotive" class="section bg-surface">
+        <div class="container-wide">
+            <div class="text-center mb-16">
+                <h2 class="text-text mb-4">Automotive</h2>
+                <p class="text-text-light max-w-2xl mx-auto">Strategic consulting for OEMs, Tier 1-3 suppliers, and mobility companies navigating electrification, autonomy, and digital transformation.</p>
+            </div>
+            <div class="max-w-3xl mx-auto">
+                {automotiveServices.map((phase) => (
+                    <LifecyclePhase
+                        id={phase.id}
+                        phase={phase.phase}
+                        title={phase.title}
+                        description={phase.description}
+                        items={phase.items}
+                    />
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- Manufacturing -->
+    <section id="manufacturing" class="section bg-white">
+        <div class="container-wide">
+            <div class="text-center mb-16">
+                <h2 class="text-text mb-4">Manufacturing</h2>
+                <p class="text-text-light max-w-2xl mx-auto">Operational excellence and digital transformation for discrete and process manufacturers pursuing Industry 4.0 maturity.</p>
+            </div>
+            <div class="max-w-3xl mx-auto">
+                {manufacturingServices.map((phase) => (
+                    <LifecyclePhase
+                        id={phase.id}
+                        phase={phase.phase}
+                        title={phase.title}
+                        description={phase.description}
+                        items={phase.items}
+                    />
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- Retail -->
+    <section id="retail" class="section bg-surface">
+        <div class="container-wide">
+            <div class="text-center mb-16">
+                <h2 class="text-text mb-4">Retail</h2>
+                <p class="text-text-light max-w-2xl mx-auto">Omnichannel strategy and digital commerce consulting for retailers and consumer brands competing in the modern marketplace.</p>
+            </div>
+            <div class="max-w-3xl mx-auto">
+                {retailServices.map((phase) => (
+                    <LifecyclePhase
+                        id={phase.id}
+                        phase={phase.phase}
+                        title={phase.title}
+                        description={phase.description}
+                        items={phase.items}
+                    />
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Approach -->
+    <section class="section bg-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-pattern-circuit"></div>
+        <div class="relative container-wide">
+            <div class="text-center mb-16">
+                <h2 class="text-text mb-4">Our Consulting Approach</h2>
+                <p class="text-text-light max-w-2xl mx-auto">A proven methodology that delivers measurable results across every industry and engagement.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                {approaches.map((approach, index) => (
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-accent/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <span class="text-accent font-bold text-xl">{index + 1}</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-text mb-2">{approach.title}</h3>
+                        <p class="text-text-light text-sm">{approach.description}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- Industry Expertise -->
+    <section class="section bg-surface relative overflow-hidden">
+        <div class="absolute inset-0 bg-pattern-dots"></div>
+        <div class="relative container-wide">
+            <div class="text-center mb-12">
+                <h2 class="text-text mb-4">Domain Expertise</h2>
+                <p class="text-text-light max-w-2xl mx-auto">Our team brings specialized experience across a wide range of industry domains and functional areas.</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                {['Oncology & Therapeutics', 'EV & Electrification', 'Smart Manufacturing', 'Omnichannel Retail', 'Regulatory & Compliance', 'Supply Chain & Logistics', 'Digital Transformation', 'Data & Analytics', 'Quality Management', 'Sustainability & ESG', 'M&A Integration', 'Change Management'].map((area) => (
+                    <div class="bg-white rounded-lg p-4 text-center text-sm font-medium text-text border border-gray-100">
+                        {area}
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <CTASection
+        title="Need Expert Guidance for Your Business?"
+        subtitle="Our consulting team is ready to help you navigate the complexities of your industry."
+    />
+</Layout>

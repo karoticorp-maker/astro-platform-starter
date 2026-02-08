@@ -1,19 +1,192 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Markdown from '../components/Markdown.astro';
+import Hero from '../components/Hero.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CTASection from '../components/CTASection.astro';
 
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
+const services = [
+    {
+        icon: '<svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>',
+        title: 'Life Sciences',
+        description: 'End-to-end consulting across the product lifecycle — from discovery and clinical development through regulatory approval and commercial launch.',
+        href: '/services#life-sciences'
+    },
+    {
+        icon: '<svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" /></svg>',
+        title: 'Automotive',
+        description: 'Strategic guidance for OEMs and suppliers navigating electrification, autonomous driving, connected vehicles, and supply chain transformation.',
+        href: '/services#automotive'
+    },
+    {
+        icon: '<svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>',
+        title: 'Manufacturing',
+        description: 'Operational excellence consulting for discrete and process manufacturers — lean transformation, Industry 4.0 adoption, and supply chain optimization.',
+        href: '/services#manufacturing'
+    },
+    {
+        icon: '<svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>',
+        title: 'Retail',
+        description: 'Omnichannel strategy, digital commerce transformation, and customer experience optimization for retailers and consumer brands.',
+        href: '/services#retail'
+    },
+    {
+        icon: '<svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>',
+        title: 'Talent Placement',
+        description: 'Access a curated network of industry professionals. We match specialized talent to your organization\'s needs across all functional areas and sectors.',
+        href: '/placement'
+    },
+    {
+        icon: '<svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>',
+        title: 'Technology Solutions',
+        description: 'Modernize your operations with purpose-built technology. From data platforms to AI-driven analytics, we implement solutions that accelerate outcomes.',
+        href: '/technology'
+    }
+];
 
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
+const stats = [
+    { value: '500+', label: 'Projects Delivered' },
+    { value: '150+', label: 'Enterprise Clients' },
+    { value: '95%', label: 'Client Retention Rate' },
+    { value: '15+', label: 'Years of Experience' }
+];
+
+const industries = [
+    {
+        name: 'Life Sciences',
+        description: 'Pharma, biotech, and medical devices — from discovery through commercialization'
+    },
+    {
+        name: 'Automotive',
+        description: 'OEMs, Tier 1-3 suppliers, and EV/mobility startups driving the future of transportation'
+    },
+    {
+        name: 'Manufacturing',
+        description: 'Discrete and process manufacturers pursuing operational excellence and Industry 4.0'
+    },
+    {
+        name: 'Retail',
+        description: 'Retailers and consumer brands building omnichannel, data-driven customer experiences'
+    }
+];
 ---
 
-<Layout title="Welcome to Astro.">
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
-    </p>
+<Layout title="Home">
+    <Hero
+        variant="home"
+        title="Strategic Partners for Industry Excellence"
+        subtitle="Karoti delivers end-to-end consulting, placement, and technology services that empower organizations across life sciences, automotive, manufacturing, and retail."
+        primaryCta={{ text: 'Explore Our Services', href: '/services' }}
+        secondaryCta={{ text: 'Contact Us', href: '/contact' }}
+    />
+
+    <!-- Stats -->
+    <section class="bg-white py-12 border-b border-gray-100 relative overflow-hidden">
+        <div class="absolute inset-0 bg-pattern-dots-dark"></div>
+        <div class="relative container-wide">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                {stats.map((stat) => (
+                    <div class="text-center">
+                        <div class="text-3xl sm:text-4xl font-bold text-accent">{stat.value}</div>
+                        <div class="text-sm text-text-muted mt-1">{stat.label}</div>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Overview -->
+    <section class="section bg-surface relative overflow-hidden">
+        <div class="absolute inset-0 bg-pattern-dots"></div>
+        <div class="container-wide">
+            <div class="text-center mb-16">
+                <h2 class="text-text mb-4">Comprehensive Industry Services</h2>
+                <p class="text-text-light max-w-2xl mx-auto">From strategic consulting to talent placement and technology transformation, we provide the expertise your organization needs to thrive.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {services.map((service) => (
+                    <ServiceCard
+                        icon={service.icon}
+                        title={service.title}
+                        description={service.description}
+                        href={service.href}
+                    />
+                ))}
+            </div>
+        </div>
+    </section>
+    <!-- Industries We Serve -->
+    <section class="section bg-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-pattern-circuit"></div>
+        <div class="relative container-wide">
+                <p class="text-text-light max-w-2xl mx-auto">Deep domain expertise across four high-impact sectors, delivering tailored solutions that address each industry's unique challenges.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {industries.map((industry) => (
+                    <div class="bg-surface rounded-xl p-8 border border-gray-100 hover:shadow-md transition-shadow">
+                        <h3 class="text-lg font-semibold text-text mb-3">{industry.name}</h3>
+                        <p class="text-text-light text-sm leading-relaxed">{industry.description}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Karoti -->
+    <section class="section bg-surface relative overflow-hidden">
+        <div class="absolute inset-0 bg-pattern-topography"></div>
+        <svg class="absolute right-0 top-0 w-1/3 h-full opacity-100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="whyGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="rgba(44,181,160,0.04)" />
+                    <stop offset="100%" stop-color="rgba(14,74,111,0.03)" />
+                </linearGradient>
+            </defs>
+            <rect x="20%" y="10%" width="60%" height="80%" rx="20" fill="url(#whyGrad)" />
+        </svg>
+        <div class="relative container-wide">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-text mb-6">Why Industry Leaders Choose Karoti</h2>
+                    <p class="text-text-light mb-6 leading-relaxed">
+                        Complex industries demand partners who understand both the domain and the business. Karoti brings deep expertise with a practical, results-driven approach to every engagement.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                            <span class="text-text-light"><strong class="text-text">Deep Industry Expertise</strong> — Consultants with hands-on experience across life sciences, automotive, manufacturing, and retail</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                            <span class="text-text-light"><strong class="text-text">End-to-End Coverage</strong> — Integrated consulting, placement, and technology services under one roof</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                            <span class="text-text-light"><strong class="text-text">Scalable Solutions</strong> — From emerging startups to global enterprises across multiple sectors</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                            <span class="text-text-light"><strong class="text-text">Technology-Enabled</strong> — Modern platforms and data-driven approaches that accelerate timelines</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-br from-primary/5 to-accent/5 rounded-2xl p-10 border border-gray-100">
+                    <blockquote class="text-lg text-text leading-relaxed italic">
+                        "Our mission is to bridge the gap between strategic vision and operational excellence, helping organizations across industries achieve transformative outcomes."
+                    </blockquote>
+                    <div class="mt-6 flex items-center gap-3">
+                        <img src="/karoti-logo.png" alt="Karoti" class="w-10 h-10 object-contain" />
+                        <div>
+                            <div class="font-semibold text-text text-sm">Karoti Leadership</div>
+                            <div class="text-text-muted text-sm">Founding Principle</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <CTASection
+        title="Ready to Transform Your Business?"
+        subtitle="Partner with Karoti to navigate the complexities of your industry with confidence and clarity."
+    />
 </Layout>

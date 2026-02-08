@@ -1,0 +1,112 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import CTASection from '../components/CTASection.astro';
+
+const values = [
+    {
+        title: 'Domain Expertise',
+        description: 'Every recommendation we make is grounded in deep industry understanding and evidence-based methodologies honed across multiple sectors.'
+    },
+    {
+        title: 'Client Partnership',
+        description: 'We invest in long-term relationships, acting as true partners in our clients\' success rather than transactional vendors.'
+    },
+    {
+        title: 'Integrity',
+        description: 'We uphold the highest ethical standards across every industry we serve, where trust and transparency are paramount.'
+    },
+    {
+        title: 'Innovation',
+        description: 'We continuously evolve our approaches, embracing new technologies and methodologies that drive better outcomes for our clients.'
+    }
+];
+
+const differentiators = [
+    {
+        title: 'Integrated Service Model',
+        description: 'Unlike firms that specialize in a single area, Karoti provides consulting, placement, and technology services under one roof. This integrated approach eliminates gaps and ensures consistency across your programs.'
+    },
+    {
+        title: 'Multi-Industry Expertise',
+        description: 'Our consultants bring real-world experience from life sciences, automotive, manufacturing, and retail, giving them the cross-industry perspective needed to deliver practical, actionable guidance.'
+    },
+    {
+        title: 'Scalable Engagement',
+        description: 'From focused advisory engagements for emerging companies to enterprise-wide transformations for global corporations, we scale our services to match your needs and growth trajectory.'
+    }
+];
+---
+
+<Layout title="About Us">
+    <Hero
+        title="About Karoti"
+        subtitle="A multi-industry consulting firm built on the belief that the right expertise, talent, and technology can transform businesses and accelerate growth."
+    />
+
+    <!-- Our Story -->
+    <section class="section bg-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-pattern-topography"></div>
+        <div class="relative container-wide">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="text-text mb-6">Our Story</h2>
+                <div class="space-y-4 text-text-light leading-relaxed">
+                    <p>
+                        Karoti was founded with a clear vision: to provide organizations across complex industries with the holistic support they need to achieve operational excellence and drive growth. Too often, companies are forced to piece together consulting, staffing, and technology from different providers, leading to fragmented strategies and missed opportunities.
+                    </p>
+                    <p>
+                        We built Karoti to be different. By integrating strategic consulting, specialized talent placement, and modern technology services into a single firm, we give our clients a unified partner that understands the full picture — from industry-specific challenges to the systems that support them.
+                    </p>
+                    <p>
+                        Our team comprises professionals who have held leadership roles across life sciences, automotive, manufacturing, and retail organizations. They bring firsthand knowledge of the challenges and opportunities that define each sector, and they apply that experience to every engagement.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values -->
+    <section class="section bg-surface relative overflow-hidden">
+        <div class="absolute inset-0 bg-pattern-dots"></div>
+        <div class="relative container-wide">
+            <div class="text-center mb-16">
+                <h2 class="text-text mb-4">Our Values</h2>
+                <p class="text-text-light max-w-2xl mx-auto">The principles that guide every engagement and decision we make.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                {values.map((value) => (
+                    <div class="text-center">
+                        <div class="w-14 h-14 bg-accent/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7" /></svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-text mb-2">{value.title}</h3>
+                        <p class="text-text-light text-sm">{value.description}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- What Sets Us Apart -->
+    <section class="section bg-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-pattern-hexagons"></div>
+        <div class="relative container-wide">
+            <div class="text-center mb-16">
+                <h2 class="text-text mb-4">What Sets Us Apart</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {differentiators.map((item) => (
+                    <div class="bg-surface rounded-xl p-8 border border-gray-100">
+                        <h3 class="text-lg font-semibold text-text mb-3">{item.title}</h3>
+                        <p class="text-text-light text-sm leading-relaxed">{item.description}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <CTASection
+        title="Let's Work Together"
+        subtitle="Whether you need strategic guidance, specialized talent, or technology transformation, Karoti is ready to be your partner."
+    />
+</Layout>

@@ -1,0 +1,107 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+---
+
+<Layout title="Contact Us">
+    <Hero
+        title="Get in Touch"
+        subtitle="Ready to discuss how Karoti can support your business objectives? We'd like to hear from you."
+    />
+
+    <section class="section bg-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-pattern-dots-dark"></div>
+        <div class="relative container-wide">
+            <div class="grid md:grid-cols-2 gap-16">
+                <!-- Contact Form -->
+                <div>
+                    <h2 class="text-text mb-6">Send Us a Message</h2>
+                    <form name="contact" method="POST" data-netlify="true" class="space-y-6">
+                        <input type="hidden" name="form-name" value="contact" />
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="firstName" class="block text-sm font-medium text-text mb-1">First Name</label>
+                                <input type="text" id="firstName" name="firstName" required class="w-full px-4 py-3 rounded-lg border border-gray-200 text-text text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent" />
+                            </div>
+                            <div>
+                                <label for="lastName" class="block text-sm font-medium text-text mb-1">Last Name</label>
+                                <input type="text" id="lastName" name="lastName" required class="w-full px-4 py-3 rounded-lg border border-gray-200 text-text text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent" />
+                            </div>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-text mb-1">Email</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg border border-gray-200 text-text text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent" />
+                        </div>
+                        <div>
+                            <label for="company" class="block text-sm font-medium text-text mb-1">Company</label>
+                            <input type="text" id="company" name="company" class="w-full px-4 py-3 rounded-lg border border-gray-200 text-text text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent" />
+                        </div>
+                        <div>
+                            <label for="service" class="block text-sm font-medium text-text mb-1">Service of Interest</label>
+                            <select id="service" name="service" class="w-full px-4 py-3 rounded-lg border border-gray-200 text-text text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent bg-white">
+                                <option value="">Select a service...</option>
+                                <option value="life-sciences">Life Sciences Consulting</option>
+                                <option value="automotive">Automotive Consulting</option>
+                                <option value="manufacturing">Manufacturing Consulting</option>
+                                <option value="retail">Retail Consulting</option>
+                                <option value="placement">Placement Services</option>
+                                <option value="technology">Technology Services</option>
+                                <option value="multiple">Multiple Services</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-text mb-1">Message</label>
+                            <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 rounded-lg border border-gray-200 text-text text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent resize-vertical"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg w-full sm:w-auto">Send Message</button>
+                    </form>
+                </div>
+
+                <!-- Contact Information -->
+                <div>
+                    <h2 class="text-text mb-6">Contact Information</h2>
+                    <div class="space-y-8">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-text mb-1">Email</h3>
+                                <p class="text-text-light text-sm">info@karoti.com</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-text mb-1">Office</h3>
+                                <p class="text-text-light text-sm">Serving clients globally across<br />multiple industry sectors</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-text mb-1">Response Time</h3>
+                                <p class="text-text-light text-sm">We typically respond within one business day</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 bg-surface rounded-xl p-8 border border-gray-100">
+                        <h3 class="font-semibold text-text mb-3">Quick Service Inquiry</h3>
+                        <p class="text-text-light text-sm mb-4">Not sure which service is right for you? Explore our offerings to learn more.</p>
+                        <div class="space-y-2">
+                            <a href="/services" class="nav-link block text-accent font-medium text-sm no-underline hover:underline">Industry Consulting →</a>
+                            <a href="/placement" class="nav-link block text-accent font-medium text-sm no-underline hover:underline">Placement Services →</a>
+                            <a href="/technology" class="nav-link block text-accent font-medium text-sm no-underline hover:underline">Technology Services →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</Layout>
